@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - filter.format.plain_text_no_links
     - filter.format.restricted_html
     - storage.storage_type.sponsorship
   module:
@@ -24,6 +25,7 @@ permissions:
   - 'access content'
   - 'access user profiles'
   - 'search content'
+  - 'use text format plain_text_no_links'
   - 'use text format restricted_html'
   - 'view field_r'
   - 'view field_recording'

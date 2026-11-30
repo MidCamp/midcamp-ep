@@ -5,7 +5,7 @@ dependencies:
   config:
     - field.storage.user.field_organizations
     - filter.format.basic_html
-    - filter.format.plain_text
+    - filter.format.plain_text_no_links
   module:
     - text
     - user
@@ -22,5 +22,5 @@ default_value_callback: ''
 settings:
   allowed_formats:
     - basic_html
-    - plain_text
+    - plain_text_no_links
 field_type: text
