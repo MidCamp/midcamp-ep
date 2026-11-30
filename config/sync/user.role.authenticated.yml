@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - filter.format.basic_html
+    - filter.format.plain_text_no_links
     - filter.format.webform_default
     - storage.storage_type.sponsorship
   module:
@@ -41,6 +42,7 @@ permissions:
   - 'skip comment approval'
   - 'unflag my_schedule'
   - 'use text format basic_html'
+  - 'use text format plain_text_no_links'
   - 'use text format webform_default'
   - 'view field_r'
   - 'view field_time_slot'

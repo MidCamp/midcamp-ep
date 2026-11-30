@@ -1,0 +1,20 @@
+uuid: f00041df-026d-4022-a767-61753bb76304
+langcode: en
+status: true
+dependencies: {  }
+name: 'Plain text (no links)'
+format: plain_text_no_links
+weight: 11
+filters:
+  filter_autop:
+    id: filter_autop
+    provider: filter
+    status: true
+    weight: 0
+    settings: {  }
+  filter_html_escape:
+    id: filter_html_escape
+    provider: filter
+    status: true
+    weight: -10
+    settings: {  }
