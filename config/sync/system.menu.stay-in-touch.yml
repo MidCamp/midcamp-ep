@@ -1,0 +1,8 @@
+uuid: e32d3c8f-d982-4a02-9cc8-033670ecd78b
+langcode: en
+status: true
+dependencies: {  }
+id: stay-in-touch
+label: 'Stay in touch'
+description: 'Contact and subscription links, shown in the site footer.'
+locked: false

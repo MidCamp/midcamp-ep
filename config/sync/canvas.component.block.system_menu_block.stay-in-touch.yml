@@ -1,0 +1,27 @@
+uuid: d8d2c4f3-1f80-455c-a689-23ce4db89277
+langcode: en
+status: false
+dependencies:
+  config:
+    - system.menu.stay-in-touch
+  module:
+    - system
+active_version: 953d582f2b1878e7
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'system_menu_block:stay-in-touch'
+        label: 'Stay in touch'
+        label_display: '0'
+        provider: system
+        level: 1
+        depth: null
+        expand_all_items: false
+    fallback_metadata:
+      slot_definitions: null
+label: 'Stay in touch'
+id: block.system_menu_block.stay-in-touch
+provider: system
+source: block
+source_local_id: 'system_menu_block:stay-in-touch'

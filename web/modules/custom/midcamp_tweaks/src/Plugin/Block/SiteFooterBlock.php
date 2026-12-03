@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Drupal\midcamp_tweaks\Plugin\Block;
 
 use Drupal\config_pages\Entity\ConfigPages;
+use Drupal\contextual\ContextualLinksSerializer;
 use Drupal\Core\Block\Attribute\Block;
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Menu\MenuLinkTreeInterface;
 use Drupal\Core\Menu\MenuTreeParameters;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -19,8 +21,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *
  * Static copy lives in templates/midcamp-site-footer.html.twig. The about
  * text reuses the homepage description from the Event Details config page,
- * quick links come from the Footer menu, and archive years come from the
- * Past camps menu, so editors can manage all of these in the UI.
+ * and each link column is a menu (Footer, Stay in touch, Past camps) with an
+ * "Edit menu" contextual link, so editors can manage all of it in the UI.
  */
 #[Block(
   id: 'midcamp_site_footer',
@@ -29,11 +31,22 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 )]
 final class SiteFooterBlock extends BlockBase implements ContainerFactoryPluginInterface {
 
+  /**
+   * Menus rendered in the footer, keyed by template variable name.
+   */
+  private const MENUS = [
+    'quick_links' => 'footer',
+    'stay_in_touch' => 'stay-in-touch',
+    'past_camps' => 'past-camps',
+  ];
+
   public function __construct(
     array $configuration,
     $plugin_id,
     $plugin_definition,
     private readonly MenuLinkTreeInterface $menuLinkTree,
+    private readonly AccountInterface $currentUser,
+    private readonly ?ContextualLinksSerializer $contextualLinksSerializer,
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }
@@ -47,6 +60,8 @@ final class SiteFooterBlock extends BlockBase implements ContainerFactoryPluginI
       $plugin_id,
       $plugin_definition,
       $container->get('menu.link_tree'),
+      $container->get('current_user'),
+      $container->get(ContextualLinksSerializer::class, ContainerInterface::NULL_ON_INVALID_REFERENCE),
     );
   }
 
@@ -58,11 +73,14 @@ final class SiteFooterBlock extends BlockBase implements ContainerFactoryPluginI
       '#theme' => 'midcamp_site_footer',
       '#attached' => ['library' => ['midcamp_tweaks/site-footer']],
     ];
-    $cache = new CacheableMetadata();
+    $cache = (new CacheableMetadata())->addCacheContexts(['user.permissions']);
 
-    foreach (['menu_items' => 'footer', 'archives' => 'past-camps'] as $key => $menu_name) {
+    foreach (self::MENUS as $key => $menu_name) {
       $menu = $this->buildMenu($menu_name);
-      $build['#' . $key] = $menu['#items'] ?? [];
+      $build['#menus'][$key] = [
+        'items' => $menu['#items'] ?? [],
+        'contextual_links' => $this->menuContextualLinks($menu_name),
+      ];
       $cache = $cache->merge(CacheableMetadata::createFromRenderArray($menu));
     }
 
@@ -93,6 +111,24 @@ final class SiteFooterBlock extends BlockBase implements ContainerFactoryPluginI
       ['callable' => 'menu.default_tree_manipulators:generateIndexAndSort'],
     ]);
     return $this->menuLinkTree->build($tree);
+  }
+
+  /**
+   * Builds an "Edit menu" contextual links placeholder for a menu.
+   *
+   * Only rendered for users who can access contextual links; the contextual
+   * module then shows "Edit menu" only if they can also edit that menu.
+   */
+  private function menuContextualLinks(string $menu_name): array {
+    if (!$this->contextualLinksSerializer || !$this->currentUser->hasPermission('access contextual links')) {
+      return [];
+    }
+    return [
+      '#type' => 'contextual_links_placeholder',
+      '#id' => $this->contextualLinksSerializer->linksToId([
+        'menu' => ['route_parameters' => ['menu' => $menu_name]],
+      ]),
+    ];
   }
 
 }
