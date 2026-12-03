@@ -16,3 +16,18 @@ function midcamp_tweaks_page_attachments(array &$attachments) {
     $attachments['#attached']['library'][] = 'midcamp_tweaks/hero-title-scroll';
   }
 }
+
+/**
+ * Implements hook_theme().
+ */
+function midcamp_tweaks_theme(): array {
+  return [
+    'midcamp_site_footer' => [
+      'variables' => [
+        'about' => NULL,
+        'menu_items' => [],
+        'archives' => [],
+      ],
+    ],
+  ];
+}

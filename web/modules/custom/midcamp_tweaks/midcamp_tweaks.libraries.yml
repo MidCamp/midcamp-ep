@@ -13,3 +13,11 @@ hero-title-scroll:
   dependencies:
     - core/drupal
     - core/once
+
+site-footer:
+  version: 1.x
+  css:
+    component:
+      css/site-footer.css: {}
+  dependencies:
+    - event_horizon/global-styling

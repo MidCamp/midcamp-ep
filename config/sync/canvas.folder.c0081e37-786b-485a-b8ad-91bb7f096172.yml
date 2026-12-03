@@ -10,6 +10,7 @@ dependencies:
     - canvas.component.block.system_menu_block.footer
     - canvas.component.block.system_menu_block.main
     - canvas.component.block.system_menu_block.navigation-user-links
+    - canvas.component.block.system_menu_block.past-camps
     - canvas.component.block.system_menu_block.tools
 name: Menus
 configEntityTypeId: component
@@ -22,4 +23,5 @@ items:
   - block.system_menu_block.footer
   - block.system_menu_block.main
   - block.system_menu_block.navigation-user-links
+  - block.system_menu_block.past-camps
   - block.system_menu_block.tools
