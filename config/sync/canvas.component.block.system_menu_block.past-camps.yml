@@ -1,0 +1,27 @@
+uuid: e54aed46-6b0a-4df6-b39f-322b377ee8ad
+langcode: en
+status: false
+dependencies:
+  config:
+    - system.menu.past-camps
+  module:
+    - system
+active_version: 491075a7954ae6a2
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'system_menu_block:past-camps'
+        label: 'Past camps'
+        label_display: '0'
+        provider: system
+        level: 1
+        depth: null
+        expand_all_items: false
+    fallback_metadata:
+      slot_definitions: null
+label: 'Past camps'
+id: block.system_menu_block.past-camps
+provider: system
+source: block
+source_local_id: 'system_menu_block:past-camps'

@@ -1,0 +1,320 @@
+/**
+ * @file
+ * MidCamp site footer (midcamp_site_footer block).
+ *
+ * Layout: stacked on phones, 2 columns on tablets, 4 columns on desktop,
+ * with a legal/credits bar underneath.
+ */
+
+.mc-footer {
+  --mc-footer-accent: var(--color--primary-50);
+  --mc-footer-link: var(--text-on-neutral-dark-secondary);
+  --mc-footer-link-hover: var(--text-on-neutral-dark-primary);
+  --mc-footer-muted: rgb(255 255 255 / 0.75);
+  --mc-footer-rule: rgb(255 255 255 / 0.2);
+
+  font-size: 1rem;
+  line-height: 1.6;
+
+  @media (min-width: 87.5rem) {
+    /* Match the 14-column grid's outer gutters at max width. */
+    grid-column: 2 / -2;
+  }
+}
+
+/* Main columns */
+
+.mc-footer__main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp2-5);
+
+  @media (min-width: 30rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp2-5) var(--sp2);
+  }
+
+  @media (min-width: 64rem) {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: var(--sp3);
+  }
+}
+
+.mc-footer__about,
+.mc-footer__archives {
+  @media (min-width: 30rem) {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 64rem) {
+    grid-column: auto;
+  }
+}
+
+.mc-footer__about {
+  @media (min-width: 48rem) and (max-width: 63.999rem) {
+    max-width: 40rem;
+  }
+}
+
+/* Headings: uppercase label with accent bar (borrowed from FLDC). */
+
+.mc-footer__heading[class] {
+  margin: 0 0 var(--sp1-5);
+  padding-inline-start: var(--sp1);
+  border-inline-start: solid 4px var(--mc-footer-accent);
+  color: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Reuses the homepage description field, so normalize its markup here. */
+.mc-footer__blurb {
+  margin: 0 0 var(--sp1-5);
+  color: var(--mc-footer-muted);
+
+  .text-content,
+  .text-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .text-content p {
+    margin: 0 0 var(--sp0-75);
+  }
+
+  > :last-child,
+  > * > :last-child {
+    margin-block-end: 0;
+  }
+}
+
+/* Buttons in the hero description read as plain links in the footer. */
+.site-footer .mc-footer .mc-footer__blurb .button {
+  display: inline;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--mc-footer-link);
+  font: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+
+  &:hover,
+  &:focus-visible {
+    background: none;
+    color: var(--mc-footer-link-hover);
+  }
+}
+
+/* Link lists */
+
+.mc-footer__list {
+  display: grid;
+  gap: var(--sp0-75);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer .mc-footer .mc-footer__link {
+  font-size: 1.125rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/*
+ * Swag link: shimmering gradient text with a twinkling sparkle.
+ * Matched by URL so it follows the link wherever it sits in the menu. The
+ * shimmer plays twice on load (under WCAG 2.2.2's 5s limit) and again on
+ * hover/focus.
+ */
+
+.site-footer .mc-footer .mc-footer__link[href*="shop.goodpress.coop"] {
+  --mc-swag-a: var(--text-on-neutral-dark-secondary);
+  --mc-swag-b: hsl(299 80% 78%);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  background-image: linear-gradient(
+    100deg,
+    var(--mc-swag-a) 0%,
+    var(--mc-swag-a) 35%,
+    var(--mc-swag-b) 50%,
+    var(--mc-swag-a) 65%,
+    var(--mc-swag-a) 100%
+  );
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 700;
+  text-decoration-color: var(--mc-swag-a);
+  animation: mc-swag-shimmer 2.2s ease-in-out 0.6s 2;
+
+  &::after {
+    content: "\2726"; /* ✦ */
+    color: var(--mc-swag-b);
+    font-size: 0.8em;
+    transform-origin: center;
+    animation: mc-swag-twinkle 2.2s ease-in-out 0.6s 2;
+  }
+
+  &:hover,
+  &:focus-visible {
+    animation: mc-swag-shimmer-hover 1.2s ease-in-out;
+
+    &::after {
+      animation: mc-swag-twinkle-hover 1.2s ease-in-out;
+    }
+  }
+}
+
+@keyframes mc-swag-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+/* Identical frames under a new name so hover restarts the animation. */
+@keyframes mc-swag-shimmer-hover {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+@keyframes mc-swag-twinkle {
+  0%, 100% { transform: scale(1) rotate(0); opacity: 1; }
+  50% { transform: scale(1.5) rotate(90deg); opacity: 0.7; }
+}
+
+@keyframes mc-swag-twinkle-hover {
+  0%, 100% { transform: scale(1) rotate(0); opacity: 1; }
+  50% { transform: scale(1.5) rotate(90deg); opacity: 0.7; }
+}
+
+@media (forced-colors: active) {
+  .site-footer .mc-footer .mc-footer__link[href*="shop.goodpress.coop"] {
+    background: none;
+    color: LinkText;
+  }
+}
+
+/* Social icons */
+
+.mc-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp0-75);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer .mc-footer .mc-footer__social-link {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: solid 1px var(--mc-footer-rule);
+  border-radius: 50%;
+  color: var(--mc-footer-link);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: currentColor;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--mc-footer-link);
+    background-color: var(--mc-footer-link);
+    color: var(--neutral-dark, #000);
+  }
+}
+
+/* Archive years: compact chip grid instead of a long inline run of links. */
+
+.mc-footer__years {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr));
+  gap: var(--sp0-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer .mc-footer .mc-footer__year {
+  display: block;
+  padding-block: var(--sp0-5);
+  border: solid 1px var(--mc-footer-rule);
+  border-radius: 0.25rem;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--mc-footer-link);
+    background-color: var(--mc-footer-link);
+    color: var(--neutral-dark, #000);
+  }
+}
+
+/* Legal / credits bar */
+
+.mc-footer__legal {
+  display: grid;
+  gap: var(--sp0-75);
+  margin-block-start: var(--sp3);
+  padding-block-start: var(--sp2);
+  border-block-start: solid 1px var(--mc-footer-rule);
+  color: var(--mc-footer-muted);
+  font-size: 0.875rem;
+
+  p {
+    margin: 0;
+  }
+
+  @media (min-width: 64rem) {
+    grid-template-columns: minmax(0, 2fr) auto auto;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sp2);
+  }
+}
+
+/* Visible focus ring for every footer link. */
+
+.site-footer .mc-footer a:focus-visible {
+  outline: 2px solid var(--mc-footer-link);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer .mc-footer *,
+  .site-footer .mc-footer *::after {
+    transition: none;
+    animation: none !important;
+  }
+}

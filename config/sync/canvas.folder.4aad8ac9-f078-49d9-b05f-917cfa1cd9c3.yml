@@ -1,0 +1,11 @@
+uuid: 4aad8ac9-f078-49d9-b05f-917cfa1cd9c3
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.midcamp_site_footer
+name: MidCamp
+configEntityTypeId: component
+weight: 0
+items:
+  - block.midcamp_site_footer

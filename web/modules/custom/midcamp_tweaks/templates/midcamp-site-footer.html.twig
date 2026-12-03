@@ -1,0 +1,98 @@
+{#
+/**
+ * @file
+ * MidCamp site footer.
+ *
+ * Available variables:
+ * - about: Homepage description field from the Event Details config page.
+ * - menus: Footer menus keyed by quick_links, stay_in_touch, and past_camps.
+ *   Each has:
+ *   - items: Top-level links from the menu.
+ *   - contextual_links: "Edit menu" contextual links placeholder.
+ */
+#}
+{% set social = [
+  { label: 'Mastodon', icon: 'mastodon', url: 'https://fosstodon.org/@midcamp', rel: 'me' },
+  { label: 'Bluesky', icon: 'bluesky', url: 'https://bsky.app/profile/midcamp.org' },
+  { label: 'YouTube', icon: 'youtube', url: 'https://www.youtube.com/channel/UCWf6JWaRR8GIHbrZyDFhV3A' },
+  { label: 'Facebook', icon: 'facebook', url: 'https://www.facebook.com/MidCamp/' },
+  { label: 'Twitter', icon: 'twitter', url: 'https://twitter.com/midwestcamp' },
+] %}
+
+<div class="mc-footer">
+  <div class="mc-footer__main">
+
+    <section class="mc-footer__about" aria-labelledby="mc-footer-about">
+      <h2 class="mc-footer__heading" id="mc-footer-about">{{ 'About MidCamp'|t }}</h2>
+      {% if about %}
+        <div class="mc-footer__blurb">{{ about }}</div>
+      {% endif %}
+      <ul class="mc-footer__social" aria-label="{{ 'MidCamp on social media'|t }}">
+        {% for item in social %}
+          <li>
+            <a class="mc-footer__social-link" href="{{ item.url }}"{% if item.rel %} rel="{{ item.rel }}"{% endif %}>
+              {% include '@midcamp_tweaks/icons/' ~ item.icon ~ '.svg' %}
+              <span class="visually-hidden">{{ 'MidCamp on @network'|t({ '@network': item.label }) }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    {% set quick_links = menus.quick_links %}
+    {% if quick_links.items %}
+      <nav class="mc-footer__col contextual-region" aria-labelledby="mc-footer-links">
+        {{ quick_links.contextual_links }}
+        <h2 class="mc-footer__heading" id="mc-footer-links">{{ 'Quick links'|t }}</h2>
+        <ul class="mc-footer__list">
+          {% for item in quick_links.items %}
+            <li>{{ link(item.title, item.url, { class: ['mc-footer__link'] }) }}</li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+
+    {% set stay_in_touch = menus.stay_in_touch %}
+    {% if stay_in_touch.items %}
+      <nav class="mc-footer__col contextual-region" aria-labelledby="mc-footer-contact">
+        {{ stay_in_touch.contextual_links }}
+        <h2 class="mc-footer__heading" id="mc-footer-contact">{{ 'Stay in touch'|t }}</h2>
+        <ul class="mc-footer__list">
+          {% for item in stay_in_touch.items %}
+            <li>{{ link(item.title, item.url, { class: ['mc-footer__link'] }) }}</li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+
+    {% set past_camps = menus.past_camps %}
+    {% if past_camps.items %}
+      <nav class="mc-footer__col mc-footer__archives contextual-region" aria-labelledby="mc-footer-archives">
+        {{ past_camps.contextual_links }}
+        <h2 class="mc-footer__heading" id="mc-footer-archives">{{ 'Past camps'|t }}</h2>
+        <ul class="mc-footer__years">
+          {% for item in past_camps.items %}
+            <li>
+              <a class="mc-footer__year" href="{{ item.url }}">
+                <span class="visually-hidden">{{ 'MidCamp'|t }} </span>{{ item.title }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+
+  </div>
+
+  <div class="mc-footer__legal">
+    <p>
+      {% trans %}MidCamp receives fiscal sponsorship from <a href="https://midwestopensourcealliance.org/">Midwest Open Source Alliance</a>, a <a href="https://www.charitynavigator.org/index.cfm?bay=search.profile&amp;ein=831560285">federal 501(c)(3)</a> tax-exempt organization.{% endtrans %}
+    </p>
+    <p>
+      {% trans %}Hosting by <a href="https://amazee.io">amazee.io</a>.{% endtrans %}
+    </p>
+    <p>
+      {% trans %}Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0</a>.{% endtrans %}
+    </p>
+  </div>
+</div>

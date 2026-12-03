@@ -3,3 +3,5 @@ type: module
 description: 'Tweaks for MidCamp'
 package: Custom
 core_version_requirement: ^10 || ^11
+dependencies:
+  - config_pages:config_pages

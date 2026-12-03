@@ -1,0 +1,20 @@
+uuid: 6c0157fe-107e-47cb-91cf-b5f9b177ed2b
+langcode: en
+status: true
+dependencies:
+  module:
+    - midcamp_tweaks
+  theme:
+    - event_horizon
+id: event_horizon_midcamp_site_footer
+theme: event_horizon
+region: footer
+weight: -16
+provider: null
+plugin: midcamp_site_footer
+settings:
+  id: midcamp_site_footer
+  label: 'MidCamp site footer'
+  label_display: '0'
+  provider: midcamp_tweaks
+visibility: {  }

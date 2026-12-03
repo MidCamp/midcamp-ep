@@ -1,0 +1,22 @@
+uuid: 5da8f178-2336-4900-962c-5ba333003e26
+langcode: en
+status: true
+dependencies:
+  module:
+    - midcamp_tweaks
+active_version: b08647e43bea5895
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: midcamp_site_footer
+        label: 'MidCamp site footer'
+        label_display: '0'
+        provider: midcamp_tweaks
+    fallback_metadata:
+      slot_definitions: null
+label: 'MidCamp site footer'
+id: block.midcamp_site_footer
+provider: midcamp_tweaks
+source: block
+source_local_id: midcamp_site_footer
