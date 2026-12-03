@@ -1,0 +1,8 @@
+uuid: 292e4cd4-ccfe-436f-a6d4-c95ae5c34ead
+langcode: en
+status: true
+dependencies: {  }
+id: past-camps
+label: 'Past camps'
+description: 'Links to previous MidCamp event sites, shown in the site footer.'
+locked: false

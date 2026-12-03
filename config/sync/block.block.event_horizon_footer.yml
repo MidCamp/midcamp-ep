@@ -1,6 +1,6 @@
 uuid: 676c2b99-748b-45b7-a893-e92693c021db
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - system.menu.footer
