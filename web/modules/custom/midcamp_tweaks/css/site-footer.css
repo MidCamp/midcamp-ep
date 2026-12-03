@@ -138,6 +138,83 @@
   }
 }
 
+/*
+ * Swag link: shimmering gradient text with a twinkling sparkle.
+ * Matched by URL so it follows the link wherever it sits in the menu. The
+ * shimmer plays twice on load (under WCAG 2.2.2's 5s limit) and again on
+ * hover/focus.
+ */
+
+.site-footer .mc-footer .mc-footer__link[href*="shop.goodpress.coop"] {
+  --mc-swag-a: var(--text-on-neutral-dark-secondary);
+  --mc-swag-b: hsl(299 80% 78%);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  background-image: linear-gradient(
+    100deg,
+    var(--mc-swag-a) 0%,
+    var(--mc-swag-a) 35%,
+    var(--mc-swag-b) 50%,
+    var(--mc-swag-a) 65%,
+    var(--mc-swag-a) 100%
+  );
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 700;
+  text-decoration-color: var(--mc-swag-a);
+  animation: mc-swag-shimmer 2.2s ease-in-out 0.6s 2;
+
+  &::after {
+    content: "\2726"; /* ✦ */
+    color: var(--mc-swag-b);
+    font-size: 0.8em;
+    transform-origin: center;
+    animation: mc-swag-twinkle 2.2s ease-in-out 0.6s 2;
+  }
+
+  &:hover,
+  &:focus-visible {
+    animation: mc-swag-shimmer-hover 1.2s ease-in-out;
+
+    &::after {
+      animation: mc-swag-twinkle-hover 1.2s ease-in-out;
+    }
+  }
+}
+
+@keyframes mc-swag-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+/* Identical frames under a new name so hover restarts the animation. */
+@keyframes mc-swag-shimmer-hover {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+@keyframes mc-swag-twinkle {
+  0%, 100% { transform: scale(1) rotate(0); opacity: 1; }
+  50% { transform: scale(1.5) rotate(90deg); opacity: 0.7; }
+}
+
+@keyframes mc-swag-twinkle-hover {
+  0%, 100% { transform: scale(1) rotate(0); opacity: 1; }
+  50% { transform: scale(1.5) rotate(90deg); opacity: 0.7; }
+}
+
+@media (forced-colors: active) {
+  .site-footer .mc-footer .mc-footer__link[href*="shop.goodpress.coop"] {
+    background: none;
+    color: LinkText;
+  }
+}
+
 /* Social icons */
 
 .mc-footer__social {
@@ -235,7 +312,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-footer .mc-footer * {
+  .site-footer .mc-footer *,
+  .site-footer .mc-footer *::after {
     transition: none;
+    animation: none !important;
   }
 }

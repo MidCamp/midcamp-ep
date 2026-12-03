@@ -5,8 +5,10 @@
  *
  * Available variables:
  * - about: Homepage description field from the Event Details config page.
- * - menu_items: Top-level links from the Footer menu.
- * - archives: Top-level links from the Past camps menu.
+ * - menus: Footer menus keyed by quick_links, stay_in_touch, and past_camps.
+ *   Each has:
+ *   - items: Top-level links from the menu.
+ *   - contextual_links: "Edit menu" contextual links placeholder.
  */
 #}
 {% set social = [
@@ -37,39 +39,47 @@
       </ul>
     </section>
 
-    {% if menu_items %}
-      <nav class="mc-footer__col" aria-labelledby="mc-footer-links">
+    {% set quick_links = menus.quick_links %}
+    {% if quick_links.items %}
+      <nav class="mc-footer__col contextual-region" aria-labelledby="mc-footer-links">
+        {{ quick_links.contextual_links }}
         <h2 class="mc-footer__heading" id="mc-footer-links">{{ 'Quick links'|t }}</h2>
         <ul class="mc-footer__list">
-          {% for item in menu_items %}
+          {% for item in quick_links.items %}
             <li>{{ link(item.title, item.url, { class: ['mc-footer__link'] }) }}</li>
           {% endfor %}
         </ul>
       </nav>
     {% endif %}
 
-    <section class="mc-footer__col" aria-labelledby="mc-footer-contact">
-      <h2 class="mc-footer__heading" id="mc-footer-contact">{{ 'Stay in touch'|t }}</h2>
-      <ul class="mc-footer__list">
-        <li><a class="mc-footer__link" href="mailto:info@midcamp.org">info@midcamp.org</a></li>
-        <li><a class="mc-footer__link" href="http://eepurl.com/c4vVIP">{{ 'Newsletter'|t }}</a></li>
-        <li><a class="mc-footer__link" href="{{ path('<front>') }}rss.xml">{{ 'RSS feed'|t }}</a></li>
-      </ul>
-    </section>
+    {% set stay_in_touch = menus.stay_in_touch %}
+    {% if stay_in_touch.items %}
+      <nav class="mc-footer__col contextual-region" aria-labelledby="mc-footer-contact">
+        {{ stay_in_touch.contextual_links }}
+        <h2 class="mc-footer__heading" id="mc-footer-contact">{{ 'Stay in touch'|t }}</h2>
+        <ul class="mc-footer__list">
+          {% for item in stay_in_touch.items %}
+            <li>{{ link(item.title, item.url, { class: ['mc-footer__link'] }) }}</li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
 
-    {% if archives %}
-    <nav class="mc-footer__col mc-footer__archives" aria-labelledby="mc-footer-archives">
-      <h2 class="mc-footer__heading" id="mc-footer-archives">{{ 'Past camps'|t }}</h2>
-      <ul class="mc-footer__years">
-        {% for item in archives %}
-          <li>
-            <a class="mc-footer__year" href="{{ item.url }}">
-              <span class="visually-hidden">{{ 'MidCamp'|t }} </span>{{ item.title }}
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
-    </nav>
+    {% set past_camps = menus.past_camps %}
+    {% if past_camps.items %}
+      <nav class="mc-footer__col mc-footer__archives contextual-region" aria-labelledby="mc-footer-archives">
+        {{ past_camps.contextual_links }}
+        <h2 class="mc-footer__heading" id="mc-footer-archives">{{ 'Past camps'|t }}</h2>
+        <ul class="mc-footer__years">
+          {% for item in past_camps.items %}
+            <li>
+              <a class="mc-footer__year" href="{{ item.url }}">
+                <span class="visually-hidden">{{ 'MidCamp'|t }} </span>{{ item.title }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
     {% endif %}
 
   </div>

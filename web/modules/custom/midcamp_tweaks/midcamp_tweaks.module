@@ -25,8 +25,7 @@ function midcamp_tweaks_theme(): array {
     'midcamp_site_footer' => [
       'variables' => [
         'about' => NULL,
-        'menu_items' => [],
-        'archives' => [],
+        'menus' => [],
       ],
     ],
   ];
